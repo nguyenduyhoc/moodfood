@@ -2,6 +2,8 @@
 
 Ứng dụng khám phá món ăn bằng React + Vite, giao diện tiếng Việt, responsive và hoạt động hoàn toàn trên trình duyệt.
 
+Giao diện sử dụng tông xanh lam tươi (azure), nền xanh trời rất nhạt và minh họa Golden Retriever SVG tự tạo với khăn xanh lam ở `src/assets/golden-retriever.svg`. Chữ và nút chính giữ độ tương phản tối thiểu 4.5:1 trên các nền chính để dễ đọc. Ảnh được đóng gói cục bộ qua Vite, không tải từ dịch vụ bên ngoài. Dùng `npm run dev` để review thay đổi trên máy trước khi commit/push; push nhánh `main` sẽ tự động deploy lên GitHub Pages.
+
 ## Chạy ứng dụng
 
 Cần Node.js 20.19+ hoặc 22.12+ và npm.
@@ -45,6 +47,8 @@ MoodFood/
 └── src/
     ├── main.jsx
     ├── App.jsx
+    ├── assets/
+    │   └── golden-retriever.svg
     ├── components/
     │   ├── Header.jsx
     │   ├── Hero.jsx
