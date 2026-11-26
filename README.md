@@ -1,0 +1,82 @@
+# MoodFood 1.0
+
+Ứng dụng khám phá món ăn bằng React + Vite, giao diện tiếng Việt, responsive và hoạt động hoàn toàn trên trình duyệt.
+
+## Chạy ứng dụng
+
+Cần Node.js 20.19+ hoặc 22.12+ và npm.
+
+```powershell
+npm install
+npm run dev
+```
+
+Mở địa chỉ được Vite in trong terminal (mặc định http://localhost:5173).
+
+```powershell
+npm test
+npm run build
+npm run preview
+```
+
+Build tạo thư mục `dist`. Triển khai toàn bộ thư mục này lên hosting tĩnh. Đường dẫn tài nguyên tương đối hỗ trợ triển khai trong thư mục con. Preview mặc định tại http://localhost:4173. Cần phục vụ qua HTTP, không mở trực tiếp HTML bằng `file://`.
+
+## Cấu trúc
+
+```text
+MoodFood/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── components/
+    │   ├── Header.jsx
+    │   ├── Hero.jsx
+    │   ├── MoodSelector.jsx
+    │   ├── PreferenceFilters.jsx
+    │   ├── FoodCard.jsx
+    │   └── RecommendationResults.jsx
+    ├── data/
+    │   ├── foods.js
+    │   └── options.js
+    ├── styles/
+    │   └── main.css
+    └── utils/
+        ├── recommendation.js
+        └── recommendation.test.js
+```
+
+Toàn bộ mã nguồn nằm trong các tệp trên. Không cần dịch vụ hay khóa API.
+
+## Danh mục và giá
+
+180 món có ID riêng: 40 miền Bắc, 35 miền Trung, 45 miền Nam, 30 Hàn Quốc và 30 Nhật Bản. Trong `src/data/foods.js`, mỗi dòng ghi ID, tên, nhóm món, giá thấp/cao **theo nghìn VND**, mức đói, tâm trạng và mô tả. Hàm `toFoods` chuyển giá sang VND và bổ sung cuisine/region; các món Hàn/Nhật có region là null. Tâm trạng `undecided` cho phép khám phá toàn bộ danh mục.
+
+Giá là ước tính theo phần; giá lẩu theo nồi, không phải giá nhà hàng hoặc giá trực tiếp. Ngân sách là bộ lọc **giao khoảng giá**, không phải cam kết mọi mức giá của món đều nằm trong ngân sách:
+
+- Dưới 30k: `priceMin < 30000`.
+- 30k–50k: `priceMax >= 30000` và `priceMin < 50000`.
+- 50k–100k: `priceMax >= 50000` và `priceMin <= 100000`.
+- Trên 100k: `priceMax > 100000`.
+- Tùy giá: bỏ qua lọc giá, chấp nhận mọi mức giá; các sở thích khác vẫn có hiệu lực.
+
+Ví dụ món 40k–75k có thể xuất hiện ở cả ngân sách 30k–50k và 50k–100k. Giao diện luôn hiển thị toàn bộ khoảng giá, và giải thích quy tắc giao khoảng.
+
+## Gợi ý
+
+1. Lọc cứng theo ẩm thực và ngân sách (bỏ qua lọc giá nếu chọn **Tùy giá**), loại ID trùng.
+2. Cộng 40 điểm cho tâm trạng khớp, 20 điểm cho mức đói khớp (hoặc không có sở thích).
+3. Chọn lần lượt với 10 điểm thưởng cho nhóm món chưa xuất hiện, một điểm ngẫu nhiên để phá hòa và 4 điểm ưu tiên món chưa có trong lần trước. Không dùng điểm ngân sách vì đã lọc cứng.
+4. Trả đúng 10 món nếu có ít nhất 10 món đủ điều kiện. Nếu có ít hơn, hiển thị số thật và nút mở rộng bộ lọc do người dùng chủ động chọn; không âm thầm trả món ngoài ngân sách/ẩm thực.
+5. Tâm trạng và mức đói là ưu tiên mềm. Khi không khớp tất cả, giao diện ghi rõ số lượng khớp và nhãn khám phá. Đổi gợi ý đảm bảo ít nhất một món mới nếu có hơn 10 món đủ điều kiện; không thể đổi nếu đã hiển thị toàn bộ danh sách đủ điều kiện.
+
+Kiểm thử kiểm tra toàn bộ 480 tổ hợp lựa chọn, số món, metadata, biên ngân sách, tùy giá, ảnh hưởng của xếp hạng, tính đa dạng, đổi gợi ý, danh sách ít/rỗng và kết quả lặp lại với random seed.
+
+## Phạm vi và riêng tư
+
+Không backend, database, đăng nhập, lưu lịch sử, yêu thích, localStorage, external API hoặc AI. Không tải ảnh, font hoặc nội dung bên ngoài; minh họa bằng SVG cục bộ và emoji. Gợi ý cảm xúc là biên tập để giải trí, không phải tuyên bố khoa học hoặc y tế. Sau khi tải ứng dụng, chọn món và đổi gợi ý không cần mạng.
