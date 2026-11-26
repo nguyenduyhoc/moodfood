@@ -21,10 +21,21 @@ npm run preview
 
 Build tạo thư mục `dist`. Triển khai toàn bộ thư mục này lên hosting tĩnh. Đường dẫn tài nguyên tương đối hỗ trợ triển khai trong thư mục con. Preview mặc định tại http://localhost:4173. Cần phục vụ qua HTTP, không mở trực tiếp HTML bằng `file://`.
 
+## GitHub Pages
+
+Repository: https://github.com/nguyenduyhoc/moodfood.
+
+Trong repository, chọn **Settings → Pages → Build and deployment → Source → GitHub Actions**. Workflow `.github/workflows/deploy-pages.yml` tự động cài dependency bằng `npm ci`, chạy test, build và triển khai `dist` mỗi khi push lên nhánh `main`. Có thể chạy lại từ **Actions → Deploy MoodFood to GitHub Pages → Run workflow**.
+
+Theo dõi hai job `build` và `deploy` trong tab **Actions**. Sau khi cả hai thành công, mở https://nguyenduyhoc.github.io/moodfood/. Không cần domain riêng, nhánh `gh-pages` hoặc khóa API; workflow dùng token ngắn hạn do GitHub cấp.
+
 ## Cấu trúc
 
 ```text
 MoodFood/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
 ├── index.html
 ├── package.json
 ├── package-lock.json
