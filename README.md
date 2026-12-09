@@ -31,6 +31,15 @@ Trong repository, chọn **Settings → Pages → Build and deployment → Sourc
 
 Theo dõi hai job `build` và `deploy` trong tab **Actions**. Sau khi cả hai thành công, mở https://nguyenduyhoc.github.io/moodfood/. Không cần domain riêng, nhánh `gh-pages` hoặc khóa API; workflow dùng token ngắn hạn do GitHub cấp.
 
+## Làm việc với NexKit
+
+Repository dùng [NexKit](https://github.com/phuongnse/nexkit) để AI lên kế hoạch, viết code, chạy kiểm tra và review từng issue. Cấu hình ở `.nexkit/config.json`, quy tắc cho agent ở `AGENTS.md`.
+
+- Autopilot nhận mọi issue đang mở do người có quyền ghi tạo, làm lần lượt từng issue một, và tự merge khi `npm test`, `npm run build` cùng bước review đều đạt. Merge vào `main` sẽ deploy lên GitHub Pages.
+- Mỗi issue nên mô tả một thay đổi, kèm tiêu chí nghiệm thu rõ ràng. Đánh dấu *blocked by* khi một issue phải chờ issue khác.
+- Khi cần người quyết định, NexKit mention người trong `notify` và chờ trả lời.
+- Lệnh bằng comment: `/nexkit plan`, `/nexkit go` trên issue; `/nexkit fix`, `/nexkit review` trên pull request.
+
 ## Cấu trúc
 
 ```text
