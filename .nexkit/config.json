@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "agents": {
+    "claude": {"runtime": "claude-code", "provider": "anthropic", "oauth_token_secret": "CLAUDE_CODE_OAUTH_TOKEN"}
+  },
+  "agent": "claude",
+  "model": "sonnet",
+  "setup": ["npm ci"],
+  "checks": [
+    {"name": "test", "run": "npm test", "timeout_minutes": 10},
+    {"name": "build", "run": "npm run build", "timeout_minutes": 10}
+  ],
+  "fix": {"max_auto_rounds": 2},
+  "merge": {"auto": true},
+  "conflicts": {"auto_resolve": true},
+  "close_parent_issues": true,
+  "autopilot": {
+    "enabled": true,
+    "scope": null,
+    "max_parallel": 1,
+    "answer": "recommended",
+    "watch_workflows": ["deploy-pages.yml"]
+  },
+  "notify": ["nguyenduyhoc", "phuongnse"],
+  "transcript": false,
+  "github_app": {
+    "slug": "nexkit-nguyenduyhoc",
+    "app_id_secret": "NEXKIT_APP_ID",
+    "private_key_secret": "NEXKIT_APP_PRIVATE_KEY"
+  }
+}
