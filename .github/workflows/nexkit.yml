@@ -89,5 +89,10 @@ jobs:
       nexkit_repository: phuongnse/nexkit
       nexkit_ref: v7.2.0
     # The pipeline passes each job only the secrets .nexkit/config.json names for it (its
-    # stages' agents, or the App's), so it can read them by those names.
-    secrets: inherit
+    # stages' agents, or the App's), so it can read them by those names. Passed one by one:
+    # `secrets: inherit` reached this pipeline, which another owner hosts, with no secret at
+    # all, so `route` failed on create-github-app-token with an empty client-id.
+    secrets:
+      NEXKIT_APP_ID: ${{ secrets.NEXKIT_APP_ID }}
+      NEXKIT_APP_PRIVATE_KEY: ${{ secrets.NEXKIT_APP_PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
