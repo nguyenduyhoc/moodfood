@@ -101,6 +101,14 @@ Ví dụ món 40k–75k có thể xuất hiện ở cả ngân sách 30k–50k v
 
 Kiểm thử kiểm tra toàn bộ 480 tổ hợp lựa chọn, số món, metadata, biên ngân sách, tùy giá, ảnh hưởng của xếp hạng, tính đa dạng, đổi gợi ý, danh sách ít/rỗng và kết quả lặp lại với random seed.
 
+## Tìm quán bán món
+
+Mỗi thẻ món có nút **Tìm quán bán món này**. Nút mở một khung nhỏ để nhập khu vực hoặc dùng vị trí hiện tại, rồi liên kết **Mở Google Maps** mở tab mới với tìm kiếm "tên món quán" gần nơi đã chọn. Không cần API key.
+
+- Vị trí chỉ được hỏi khi bấm nút, chỉ giữ trong bộ nhớ của trang, không lưu và không gửi đi bởi MoodFood. Nếu bị từ chối, giao diện nhắc nhập khu vực.
+- Tên quán, đánh giá và khoảng cách không hiển thị trong MoodFood mà chỉ có trên Google Maps. Tên món và khu vực hoặc tọa độ chỉ được gửi tới Google khi người dùng bấm liên kết.
+- Logic tạo liên kết nằm ở `src/utils/stores.js`, có test ở `src/utils/stores.test.js`.
+
 ## Phạm vi và riêng tư
 
 Không backend, database, đăng nhập, lưu lịch sử, yêu thích, localStorage, external API hoặc AI. Không tải ảnh, font hoặc nội dung bên ngoài; minh họa bằng SVG cục bộ và emoji. Gợi ý cảm xúc là biên tập để giải trí, không phải tuyên bố khoa học hoặc y tế. Sau khi tải ứng dụng, chọn món và đổi gợi ý không cần mạng.
