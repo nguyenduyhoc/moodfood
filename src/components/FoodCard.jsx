@@ -1,3 +1,4 @@
+import StoreFinder from './StoreFinder.jsx';
 import { categories, cuisines, regions, hungerOptions } from '../data/options.js';
 
 const priceFormatter = new Intl.NumberFormat('vi-VN');
@@ -19,6 +20,7 @@ export default function FoodCard({ food, mood, hunger, index }) {
         <p>{food.description}</p>
         <div className="food-price">{priceFormatter.format(food.priceMin)} – {priceFormatter.format(food.priceMax)} <span>₫</span></div>
         <div className="food-tags"><span>{hungerOptions.find(({ id }) => id === food.hungerLevel).label}</span><span className={moodMatch && hungerMatch ? 'match-tag' : 'explore-tag'}>{moodMatch && hungerMatch ? '✦ Hợp gu bạn' : moodMatch ? 'Hợp tâm trạng' : 'Thử vị mới'}</span></div>
+        <StoreFinder food={food} />
       </div>
     </article>
   );
